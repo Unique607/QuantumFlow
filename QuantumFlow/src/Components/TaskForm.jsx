@@ -1,0 +1,48 @@
+import{ useState } from "react"
+
+export default function TaskForm({addTask}) {
+    const [task, setTask] = useState('');
+    const [priority, setPriority] = useState('medium');
+    const [category, setCategory] = useState('general');
+
+    const handlesubmit = (e) => {
+        e.preventDefault();   //refresh
+       // addTask({text: task, priority, category, completed: false});
+        addTask({text: task, priority, category, completed: false});
+
+        //reset
+        setTask('');
+        setPriority('medium');
+        setCategory('general');
+    }
+
+    return(
+        /* <div>
+            <h1>Task-form Component</h1>
+        </div> */
+        <form onSubmit={handlesubmit} className="taskForm">
+            <div id="input">
+                <input type="text" placeholder="Enter task"
+                value = {task}
+                onChange={(e) => setTask(e.target.value)} />
+                <button type="submit">Add Task</button>
+            {/*    <h1>{task} {priority} {category}</h1>  */}
+            </div>
+
+            <div id="btns">
+                <select value={priority} onChange ={(e) => setPriority(e.target.value)}>
+                    <option value="high">High</option>
+                    <option value="medium">Medium</option>
+                    <option value="low">Low</option>
+                </select>
+
+                <select value={category} onChange ={(e) => setCategory(e.target.value)}>
+                    <option value="general">General</option>
+                    <option value="work">Work</option>
+                    <option value="personal">Personal</option>
+                </select>
+
+            </div>
+        </form>
+    )
+}
